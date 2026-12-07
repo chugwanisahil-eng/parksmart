@@ -13,7 +13,8 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         String[] patterns = Stream.concat(Stream.of(origins),
-                Stream.of("http://localhost:*", "http://127.0.0.1:*")).toArray(String[]::new);
+                Stream.of("http://localhost:*", "http://127.0.0.1:*", "https://*.vercel.app"))
+                .toArray(String[]::new);
         registry.addMapping("/**")
                 .allowedOriginPatterns(patterns)
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "OPTIONS")
